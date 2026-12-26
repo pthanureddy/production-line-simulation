@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "production-line-simulation"
+version = "0.1.0"
+description = "Reproducible discrete-event capacity experiments on a serial production line"
+requires-python = ">=3.11"
+dependencies = ["simpy==4.1.1"]
+
+[project.optional-dependencies]
+test = ["pytest==8.4.2"]
+
+[project.scripts]
+production-line-study = "production_line.cli:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"

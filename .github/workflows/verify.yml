@@ -1,0 +1,28 @@
+name: Verify simulation
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build-test-study:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m pip wheel --no-deps --wheel-dir dist .
+      - run: python -m pip install "production-line-simulation[test]" --find-links dist
+      - run: python -m pytest
+      - run: production-line-study scenarios/assembly_line.json --replications 24 --seed 4200 --output results
+      - uses: actions/upload-artifact@v4
+        with:
+          name: simulation-reports-${{ matrix.python }}
+          path: results/
